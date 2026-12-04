@@ -10,13 +10,16 @@ This records the remaining issues from the local open-source and Windows portabl
 | Required runtime files | Require both launchers and CLI entry scripts; verify the entire `app/` inventory and direct dependencies | Regression and artifact checks |
 | Encoder rebuild paths | Quote CMake flag arguments and literal toolchain paths; allow a custom cache | A full Chinese/spaced-path rebuild reproduced SHA-256 `602f9435d65bddefb5bae3145876f23325c56217c50ae84d1941a76a8868fa49` |
 
-Results are recorded in ignored `artifacts/windows-portable-validation.json`, the ZIP's execution report when available, and manifest/checksum sidecars. A previous package's Wine result must not be reused as proof for a new ZIP. A new build without a runner records `execution: not-run`.
+## Validation receipts
+
+The local 0.4.0 receipt in `artifacts/windows-portable-validation.json` for `be4edf5` (2026-11-12) records Wine as `passed`, native Windows as `not-run`, and redistribution materials as `partial`. Match validation results to the ZIP identified by the manifest and checksum sidecars. Use its execution report when available. A new build without a runner records `execution: not-run`.
+
+Verify remote CI by matching the workflow's head SHA to the source commit under review. The `b8810f2` push run passed the nine Linux, macOS and Windows matrix jobs, the dependency audit and the Windows portable job. The portable job covers the ZIP built in that run. [Verify local artifacts #2](https://github.com/sw897/model-optimizer/actions/runs/43342726808)
 
 ## Conditions this Mac cannot close
 
 - **Native Windows acceptance:** no Windows computer or VM is available in the authorized environment. Test the final extracted artifact on native Windows x64: both CLI pipelines, Sharp/BasisU, Unicode/spaced paths and an isolated environment. Verify the minimum declared Windows version and a current version. Wine remains supplementary.
 - **Native library replacement/relink:** capture and test a modified ABI-compatible DLL on native Windows using [the replacement procedure](windows-native-redistribution.md). Source collection and successful execution of the original DLL do not establish this result.
-- **Actual remote CI evidence:** the cross-platform workflow has not run for this unpushed work. Do not push or trigger an external workflow merely to clear this line during local preparation.
 - **Upstream source closure:** pinned recipes and the exact DLL bridge are available, but complete embedded source/notice and toolchain closure is not established by published metadata. Additional upstream evidence or a complete captured rebuild is required. The component pending list is in `vendor/redistribution/windows-x64.json`.
 
 ## Maintainer decisions before public distribution
